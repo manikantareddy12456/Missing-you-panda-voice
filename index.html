@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missing You, Bangaram 🐼❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Trebuchet MS',Arial,sans-serif;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  min-height:100vh;
+  background:linear-gradient(160deg,#142d35,#315d52,#d28d99);
+  background-size:cover;
+  transition:background 1s;
+}
+
+#nature{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+}
+
+.sun{
+  position:absolute;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  top:8%;
+  right:10%;
+  background:#ffe8ae;
+  box-shadow:0 0 70px #ffdc9d;
+}
+
+.hill{
+  position:absolute;
+  width:150%;
+  height:38%;
+  border-radius:50%;
+  bottom:-12%;
+  left:-20%;
+  background:#224c40;
+}
+
+.hill.two{
+  bottom:-23%;
+  left:5%;
+  background:#17392f;
+}
+
+.tree{
+  position:absolute;
+  bottom:9%;
+  font-size:90px;
+  opacity:.8;
+}
+
+.particle{
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  animation:floatUp linear infinite;
+  z-index:0;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(0) rotate(0);
+    opacity:0;
+  }
+  15%{opacity:1}
+  to{
+    transform:translateY(-115vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+#app{
+  position:relative;
+  z-index:1;
+  width:min(94%,480px);
+  margin:auto;
+  padding:20px 10px 35px;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+#sound{
+  border:1px solid #ffffff70;
+  background:#ffffff20;
+  color:white;
+  padding:10px 15px;
+  border-radius:30px;
+  font-size:14px;
+}
+
+#progress{
+  font-size:13px;
+  color:#ffe4ed;
+}
+
+#track{
+  height:6px;
+  border-radius:20px;
+  background:#ffffff30;
+  overflow:hidden;
+}
+
+#bar{
+  height:100%;
+  width:8.33%;
+  background:linear-gradient(90deg,#ff82b3,#ffe5a5);
+  transition:width .5s;
+}
+
+.panel{
+  margin-top:18px;
+  padding:22px 16px;
+  border-radius:28px;
+  background:rgba(15,29,39,.58);
+  border:1px solid #ffffff40;
+  box-shadow:0 15px 45px #0003;
+  backdrop-filter:blur(10px);
+  animation:appear .7s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  font-size:27px;
+  color:#ffe2ec;
+  margin:10px 0;
+}
+
+#message{
+  font-size:19px;
+  line-height:1.65;
+  white-space:pre-line;
+  min-height:95px;
+}
+
+button{
+  cursor:pointer;
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:active{
+  transform:scale(.96);
+}
+
+#buttons{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:20px;
+}
+
+.action{
+  padding:14px 20px;
+  border:none;
+  border-radius:30px;
+  font-size:17px;
+  font-weight:bold;
+  color:#55223c;
+  background:linear-gradient(135deg,#ffb7d0,#ffe0b7);
+  box-shadow:0 5px 16px #ff80ab40;
+}
+
+.secondary{
+  background:#ffffff20;
+  color:white;
+  border:1px solid #ffffff70;
+  box-shadow:none;
+}
+
+.panda{
+  position:relative;
+  width:180px;
+  height:195px;
+  margin:10px auto 0;
+  animation:bob 2.5s ease-in-out infinite;
+}
+
+@keyframes bob{
+  50%{transform:translateY(-8px)}
+}
+
+.ear{
+  position:absolute;
+  width:53px;
+  height:53px;
+  border-radius:50%;
+  background:#22232c;
+  top:0;
+  border:4px solid #343541;
+}
+
+.ear.left{left:15px}
+.ear.right{right:15px}
+
+.body{
+  position:absolute;
+  width:120px;
+  height:90px;
+  bottom:3px;
+  left:30px;
+  background:linear-gradient(white,#d8d8e2);
+  border-radius:50%;
+  border:3px solid #33333e;
+}
+
+.head{
+  position:absolute;
+  top:18px;
+  left:9px;
+  width:162px;
+  height:132px;
+  border-radius:48% 48% 46% 46%;
+  background:linear-gradient(145deg,#fff,#e5e4ee);
+  border:3px solid #353541;
+  box-shadow:inset -8px -8px 15px #b8b8c5;
+}
+
+.patch{
+  position:absolute;
+  top:38px;
+  width:45px;
+  height:49px;
+  background:#262631;
+  border-radius:48%;
+}
+
+.patch.left{
+  left:21px;
+  transform:rotate(25deg);
+}
+
+.patch.right{
+  right:21px;
+  transform:rotate(-25deg);
+}
+
+.eye{
+  position:absolute;
+  width:22px;
+  height:25px;
+  border-radius:50%;
+  background:#171820;
+  top:10px;
+  left:11px;
+  box-shadow:0 0 10px #f9c5ff;
+  animation:glow 2s infinite;
+}
+
+.eye:after{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  top:4px;
+  left:5px;
+}
+
+@keyframes glow{
+  50%{box-shadow:0 0 16px #ff9ac8}
+}
+
+.nose{
+  position:absolute;
+  top:78px;
+  left:65px;
+  width:27px;
+  height:17px;
+  background:#24232d;
+  border-radius:45% 45% 55% 55%;
+}
+
+.mouth{
+  position:absolute;
+  top:93px;
+  left:66px;
+  width:25px;
+  height:15px;
+  border-bottom:4px solid #34303a;
+  border-radius:50%;
+}
+
+.blush{
+  position:absolute;
+  width:25px;
+  height:13px;
+  background:#ff9bb0;
+  border-radius:50%;
+  top:85px;
+  opacity:.8;
+}
+
+.blush.left{left:10px}
+.blush.right{right:10px}
+
+.paw{
+  position:absolute;
+  width:43px;
+  height:57px;
+  background:#292934;
+  border-radius:50%;
+  top:135px;
+  border:2px solid #3d3d49;
+}
+
+.paw.left{left:10px}
+.paw.right{
+  right:10px;
+  transform-origin:bottom center;
+  animation:wave 1.6s infinite;
+}
+
+@keyframes wave{
+  0%,100%{transform:rotate(-15deg)}
+  50%{transform:rotate(25deg)}
+}
+
+.feet{
+  position:absolute;
+  bottom:0;
+  width:45px;
+  height:30px;
+  background:#25252f;
+  border-radius:50%;
+}
+
+.feet.left{left:32px}
+.feet.right{right:32px}
+
+#surprise{
+  font-size:60px;
+  margin:12px;
+  animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+  to{transform:scale(1.13)}
+}
+
+#extra{
+  color:#ffe5ae;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.flowers{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+
+.flower{
+  padding:12px;
+  border:1px solid #ffffff60;
+  background:#ffffff20;
+  border-radius:15px;
+  color:white;
+  font-size:30px;
+}
+
+footer{
+  font-size:12px;
+  color:#ffffffb0;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="nature">
+  <div class="sun"></div>
+  <div class="hill"></div>
+  <div class="hill two"></div>
+  <div class="tree" style="left:-10px">🌲</div>
+  <div class="tree" style="right:-15px">🌳</div>
+</div>
+
+<div id="app">
+
+<div class="top">
+  <span id="progress">Slide 1 / 12</span>
+  <button id="sound" onclick="toggleSound()">
+    🔇 Sound OFF
+  </button>
+</div>
+
+<div id="track">
+  <div id="bar"></div>
+</div>
+
+<div class="panda" id="panda">
+  <div class="ear left"></div>
+  <div class="ear right"></div>
+  <div class="body"></div>
+
+  <div class="head">
+    <div class="patch left">
+      <div class="eye"></div>
+    </div>
+
+    <div class="patch right">
+      <div class="eye"></div>
+    </div>
+
+    <div class="nose"></div>
+    <div class="mouth"></div>
+
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+  </div>
+
+  <div class="paw left"></div>
+  <div class="paw right"></div>
+  <div class="feet left"></div>
+  <div class="feet right"></div>
+</div>
+
+<div class="panel" id="panel">
+  <h1 id="heading"></h1>
+  <div id="surprise"></div>
+  <div id="message"></div>
+  <div id="extra"></div>
+  <div id="buttons"></div>
+</div>
+
+<footer>Made with ❤️ for Aashritha</footer>
+
+</div>
+
+<script>
+
+let slide=0;
+let soundOn=false;
+let audioCtx=null;
+
+const slides=[
+
+{
+title:"Hi Aashritha!",
+icon:"👋🐼",
+msg:"Hi, Aashritha! ❤️\nSomeone is missing you so much.\nDo you wanna see who it is?",
+yes:"💖 Yes, show me!",
+no:"🙈 No, I'm shy"
+},
+
+{
+title:"It's Nani!",
+icon:"💌",
+msg:"It's Nani! 🥺❤️\nHe is missing you so much from far away.\nDo you wanna see how much he misses you?",
+yes:"💕 Yes, show me!",
+no:"🙈 Not now"
+},
+
+{
+title:"A Secret Message",
+icon:"💌",
+msg:"Aashritha, Nani sent you something special from far away.\nShall I open his heart for you?",
+yes:"💌 Open the letter"
+},
+
+{
+title:"How Much He Misses You",
+icon:"💗",
+msg:"He misses your smile, your voice and your laughter.\nHe wishes he could be beside you right now.",
+yes:"💗 Show me how much!"
+},
+
+{
+title:"A Hug From Nani",
+icon:"🫂",
+msg:"Nani sent you a special hug from far away.\nCan I give you his hug?",
+yes:"🫂 Give me a hug!",
+no:"🙈 I'm shy"
+},
+
+{
+title:"Little Things",
+icon:"🌸",
+msg:"Nani misses even the smallest things about you.\nEvery little moment with you is special.",
+yes:"🌷 Continue"
+},
+
+{
+title:"Nani's Heartbeat",
+icon:"💓",
+msg:"Aashritha, can you hear this?\nThis is the sound of Nani's heart whenever he thinks about you.",
+yes:"💓 Listen to his heartbeat"
+},
+
+{
+title:"Under the Same Moon",
+icon:"🌙",
+msg:"You and Nani may be far apart, but you're both under the same sky.\nHe wishes you were sitting beside him.",
+yes:"✨ Send him a wish"
+},
+
+{
+title:"Garden of Love",
+icon:"🌷",
+msg:"Every flower carries a message from Nani.\nTouch a flower to discover it!",
+yes:"💕 Continue"
+},
+
+{
+title:"Nani's Surprise",
+icon:"🎁",
+msg:"Aashritha, Nani sent you a special surprise.\nWanna open it?",
+yes:"🎁 Open the gift"
+},
+
+{
+title:"A Letter From Nani",
+icon:"💌",
+msg:"Dear Aashritha,\n\nI miss you more than I can explain. Sometimes I wish I could skip the distance between us and sit beside you, listening to everything about your day.\n\nI miss your presence, your laughter, and the happiness I feel when we talk.\n\nTake care of yourself, Bangaram. ❤️\n\n— Your Nani",
+yes:"❤️ One last surprise"
+},
+
+{
+title:"I MISS YOU, BANGARAM",
+icon:"❤️",
+msg:"From far away, but always close to my heart.\n\nI miss you more than words can say.\n\n— Your Nani 💌",
+yes:"🫂 Send Nani a hug"
+}
+
+];
+
+const themes=[
+["#163c35","#69967b","#e4a4a3"],
+["#182e47","#517b83","#dca7b2"],
+["#382b4c","#8e638a","#efb5b5"],
+["#392e48","#9d6481","#f1b0a2"],
+["#29463c","#6f9978","#e3b3aa"],
+["#284e42","#7eab85","#e4b5c6"],
+["#362340","#884d70","#df8fa6"],
+["#080f2c","#25385c","#54658a"],
+["#28543f","#75a17d","#efb6c9"],
+["#342449","#8e6287","#f0b3a9"],
+["#3a2941","#9b657c","#e9b4b5"],
+["#11152f","#4c3761","#bc7595"]
+];
+
+const flowerMessages=[
+"I miss your beautiful smile. ❤️",
+"I miss our endless conversations. 💕",
+"You make my ordinary days beautiful. 🌻",
+"I wish you were here with me. 🥺"
+];
+
+function tone(freq,duration=0.2,delay=0,volume=0.07){
+ if(!soundOn)return;
+ try{
+  if(!audioCtx){
+   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  }
+  if(audioCtx.state==="suspended")audioCtx.resume();
+
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  const t=audioCtx.currentTime+delay;
+
+  osc.type="sine";
+  osc.frequency.setValueAtTime(freq,t);
+
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(volume,t+0.03);
+  gain.gain.exponentialRampToValueAtTime(0.001,t+duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(t);
+  osc.stop(t+duration+0.02);
+ }catch(e){}
+}
+
+function magic(){
+ tone(523,.25,0);
+ tone(659,.25,.12);
+ tone(784,.4,.24);
+}
+
+function heartbeat(){
+ for(let i=0;i<4;i++){
+  tone(85,.18,i*.85,.15);
+  tone(65,.2,i*.85+.18,.12);
+ }
+}
+
+function speak(words){
+ if(!soundOn)return;
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+  const voice=new SpeechSynthesisUtterance(words);
+  voice.lang="en-IN";
+  voice.pitch=1.35;
+  voice.rate=.88;
+  voice.volume=1;
+  speechSynthesis.speak(voice);
+ }
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+
+ document.getElementById("sound").textContent=
+ soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+
+ if(soundOn){
+  magic();
+  speak(slides[slide].msg);
+ }else{
+  if("speechSynthesis" in window){
+   speechSynthesis.cancel();
+  }
+ }
+}
+
+function makeButton(label,fn,secondary=false){
+ const b=document.createElement("button");
+ b.className=secondary?"action secondary":"action";
+ b.textContent=label;
+ b.onclick=fn;
+ document.getElementById("buttons").appendChild(b);
+}
+
+function showSlide(n){
+ slide=n;
+
+ const s=slides[n];
+ const c=themes[n];
+
+ document.body.style.background=
+ `linear-gradient(160deg,${c[0]},${c[1]},${c[2]})`;
+
+ document.getElementById("progress").textContent=
+ `Slide ${n+1} / 12`;
+
+ document.getElementById("bar").style.width=
+ ((n+1)/12*100)+"%";
+
+ document.getElementById("heading").textContent=s.title;
+ document.getElementById("surprise").textContent=s.icon;
+ document.getElementById("message").textContent=s.msg;
+ document.getElementById("extra").textContent="";
+ document.getElementById("buttons").innerHTML="";
+
+ const panel=document.getElementById("panel");
+ panel.style.animation="none";
+ void panel.offsetWidth;
+ panel.style.animation="appear .7s ease";
+
+ if(n===8){
+  showFlowers();
+ }
+
+ makeButton(s.yes,()=>accept());
+
+ if(s.no){
+  makeButton(s.no,()=>reject(),true);
+ }
+
+ if(n>0){
+  makeButton("← Back",()=>{
+   magic();
+   showSlide(n-1);
+  },true);
+ }
+
+ magic();
+ speak(s.title+". "+s.msg);
+}
+
+function reject(){
+ const extra=document.getElementById("extra");
+
+ document.getElementById("surprise").textContent="🥺🐼";
+
+ let text="Don't you wanna see who is missing you, Aashritha? Just one little look? ❤️";
+
+ if(slide===4){
+  text="Okayyy, I'll keep your hug safe until you're ready. 🥺";
+ }
+
+ extra.textContent=text;
+
+ document.getElementById("panda").style.animation=
+ "bob .8s ease-in-out infinite";
+
+ tone(440,.4);
+ speak(text);
+}
+
+function accept(){
+
+ if(slide===0){
+  magic();
+  showSlide(1);
+  return;
+ }
+
+ if(slide===1){
+  magic();
+  showSlide(2);
+  return;
+ }
+
+ if(slide===2){
+  document.getElementById("extra").textContent=
+  "Bangaram, no matter how far away I am, you are always close to my heart. I miss you more than words can explain. ❤️";
+  speak("Bangaram, you are always close to my heart.");
+ }
+
+ if(slide===3){
+  burst("💗");
+  heartbeat();
+  document.getElementById("extra").textContent=
+  "More than all the stars in the sky, Aashritha! ✨";
+ }
+
+ if(slide===4){
+  burst("❤️");
+  heartbeat();
+  document.getElementById("extra").textContent=
+  "Hug delivered! Nani is sending you all his love, Bangaram. ❤️";
+ }
+
+ if(slide===6){
+  heartbeat();
+  burst("💓");
+  document.getElementById("extra").textContent=
+  "Every heartbeat carries a little thought of you.";
+ }
+
+ if(slide===7){
+  burst("⭐");
+  magic();
+  document.getElementById("extra").textContent=
+  "Your wish has been sent to Nani. 🌠";
+ }
+
+ if(slide===9){
+  burst("🎁");
+  magic();
+  document.getElementById("extra").textContent=
+  "Bangaram, if I could send you everything I feel, this little box would never be big enough. ❤️";
+ }
+
+ if(slide===11){
+  burst("❤️");
+  burst("🐼");
+  magic();
+
+  document.getElementById("extra").textContent=
+  "Hug received! Thank you, Aashritha. 🫂❤️";
+
+  document.getElementById("buttons").innerHTML="";
+
+  makeButton("🔁 Replay our story",()=>showSlide(0));
+  return;
+ }
+
+ if(slide===5||slide===8){
+  showSlide(slide+1);
+  return;
+ }
+
+ const current=slide;
+ const buttons=document.getElementById("buttons");
+ buttons.innerHTML="";
+
+ makeButton("💕 Continue",()=>showSlide(current+1));
+
+ makeButton("← Back",()=>showSlide(current-1),true);
+}
+
+function showFlowers(){
+ const area=document.getElementById("extra");
+ const grid=document.createElement("div");
+ grid.className="flowers";
+
+ const icons=["🌹","🌷","🌻","💐"];
+
+ icons.forEach((icon,i)=>{
+  const b=document.createElement("button");
+  b.className="flower";
+  b.textContent=icon;
+
+  b.onclick=()=>{
+   document.getElementById("message").textContent=
+   flowerMessages[i];
+
+   magic();
+   speak(flowerMessages[i]);
+   burst(icon);
+  };
+
+  grid.appendChild(b);
+ });
+
+ area.appendChild(grid);
+}
+
+function burst(symbol){
+ for(let i=0;i<24;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.textContent=symbol;
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(18+Math.random()*25)+"px";
+  p.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),6500);
+ }
+}
+
+function floating(){
+ const symbols=["❤️","✨","🌸","🦋","💗","🍃"];
+ const p=document.createElement("span");
+ p.className="particle";
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ p.style.left=Math.random()*100+"vw";
+ p.style.fontSize=(14+Math.random()*16)+"px";
+ p.style.animationDuration=(6+Math.random()*5)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),11500);
+}
+
+setInterval(floating,650);
+
+showSlide(0);
+
+</script>
+
+</body>
+</html>
